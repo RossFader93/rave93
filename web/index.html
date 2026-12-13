@@ -46,6 +46,15 @@
       .rf-notice strong { color:var(--rf-yellow); }
       body > footer { color:#c8bbd9; }
       @media(max-width:550px) { .rf-intro { grid-template-columns:80px minmax(0,1fr); gap:12px; padding:18px 14px; } .rf-title { font-size:clamp(34px,10vw,56px); } .rf-kicker,.rf-sub { font-size:10px; letter-spacing:.09em; } .rf-desc { font-size:13px; } .rf-stats { gap:7px 14px; } .rf-links .rf-link { width:100%; } }
+    
+      .rf-resource-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:16px; }
+      .rf-resource-card { min-width:0; padding:18px; border:1px solid var(--rf-line); background:#120c24; }
+      .rf-resource-card h3 { color:var(--rf-aqua); font-size:20px; margin:0 0 10px; }
+      .rf-resource-card audio { display:block; width:100%; margin:14px 0; }
+      .rf-resource-card .rf-note { color:#cdbfdf; font-size:13px; }
+      .rf-resource-card .rf-links { margin-top:12px; }
+      .rf-release-status { display:inline-block; padding:8px 10px; border:1px solid var(--rf-yellow); color:var(--rf-yellow); font:bold 12px/1.4 ui-monospace,Consolas,monospace; }
+      @media(max-width:700px) { .rf-resource-grid { grid-template-columns:1fr; } }
     </style>
   </head>
   <body>
@@ -176,6 +185,50 @@
         </div>
       </section>
     </main>
+
+    <section class="rf-music" aria-labelledby="rf-resources-title">
+      <p class="rf-kicker">Listen // Learn // Releases</p>
+      <h2 id="rf-resources-title">RAVE 93 // DOWNLOAD CENTRE</h2>
+      <p>Explore the sound, learn the controls and follow development of the FM-1 firmware.</p>
+      <div class="rf-resource-grid">
+        <article class="rf-resource-card">
+          <p class="rf-kicker">01 // Audio transmission</p>
+          <h3>HYBRID SOUND DEMO</h3>
+          <p>Analogue-style chords, bass and a sequenced passage from the v1.1 development engine.</p>
+          <audio controls preload="none" aria-label="RAVE 93 hybrid development sound demo">
+            <source src="rave93-hybrid-demo.mp3" type="audio/mpeg" />
+            Your browser does not support the audio player.
+          </audio>
+          <p class="rf-note">20-second preview rendered by the firmware on a host test system, not a physical FM-1 recording.</p>
+          <a href="rave93-hybrid-demo.mp3" download>Download audio demo (MP3)</a>
+        </article>
+        <article class="rf-resource-card">
+          <p class="rf-kicker">02 // Operator's handbook</p>
+          <h3>USER MANUAL</h3>
+          <p>Eight pages of controls, sound editing, sequencing, storage, preset listings and recovery guidance.</p>
+          <p class="rf-note">v1.1.1 development draft. Hardware validation and release checks are ongoing.</p>
+          <div class="rf-links">
+            <a class="rf-link" href="rave93-user-manual.pdf" target="_blank" rel="noopener">Read manual (PDF)</a>
+            <a class="rf-link rf-pink" href="rave93-user-manual.pdf" download>Download PDF</a>
+          </div>
+        </article>
+        <article class="rf-resource-card">
+          <p class="rf-kicker">03 // Firmware releases</p>
+          <h3>FIRMWARE DOWNLOADS</h3>
+          <p>Standalone release packages will be listed here when hardware and recovery testing, identity and licensing checks are complete.</p>
+          <span class="rf-release-status">PUBLIC BETA NOT YET RELEASED</span>
+        </article>
+        <article class="rf-resource-card">
+          <p class="rf-kicker">04 // Artist channel</p>
+          <h3>MUSIC &amp; VIDEOS</h3>
+          <p>Follow Ross Fader for music and future RAVE 93 walkthroughs.</p>
+          <div class="rf-links">
+            <a class="rf-link rf-pink" href="https://www.youtube.com/@RossFaderMusic" target="_blank" rel="noopener">YouTube channel</a>
+            <a class="rf-link" href="https://kniteforcerevolution.com/store" target="_blank" rel="noopener">Buy music // Kniteforce</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <section class="rf-music" aria-labelledby="rf-music-title">
       <p class="rf-kicker">Artist // Records // Sound system culture</p>
