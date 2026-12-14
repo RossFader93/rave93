@@ -4,7 +4,7 @@
 
 
 
-RAVE 93 v1.1.1 Hybrid contains 160 factory presets:
+RAVE 93 v1.1.2 Hybrid contains 160 factory presets:
 
 
 

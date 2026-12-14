@@ -96,4 +96,4 @@ official M-VAVE, Roland or Moog product.
 ROSS FADER // RAVE 93
 
 JUNGLE TECHNOLOGY
-RAVE 93 — Development Build 1.1.1
+RAVE 93 — Beta Release Candidate 1.1.2
