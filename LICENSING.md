@@ -47,3 +47,32 @@ M-VAVE).
 | JieLi's toolchain, downloaded into the Docker image                                       | JieLi's     | <https://pkgman.jieliapp.com/s/linux-toolchain> |
 
 "M-VAVE" and "FM-1" belong to their owners; "Felucca" and "Hügelton Instruments" to Hügelton Instruments. This project is not made or endorsed by them.
+
+## RAVE 93 — Ross Fader
+
+Copyright (C) 2026 Ross Fader, for original RAVE 93 contributions.
+
+RAVE 93 is a modified version of the FOMA firmware framework, developed in December 2026 for the M-VAVE FM-1.
+
+RAVE 93 contributions include:
+
+- Hybrid sample-based and real-time synthesis
+- Jungle and rave sound design
+- Atmospheric pad and stab engines
+- Preset banks
+- Sequencer enhancements
+- Performance interface
+- Website design and documentation
+
+The RAVE 93 firmware software is distributed under GPL-3.0-only.
+
+Original upstream copyright notices and third-party licences remain applicable.
+
+RAVE 93 is an independent project and is not affiliated with or endorsed by M-VAVE.
+
+### Project links
+
+- Website: https://rossfader93.github.io/rave93/
+- Source: https://github.com/RossFader93/rave93
+- YouTube: https://www.youtube.com/@RossFaderMusic
+- Music: https://kniteforcerevolution.com/
