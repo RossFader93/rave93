@@ -1,0 +1,20 @@
+01 DEEP ORBIT: pad encode RMS error 52.6 / signal RMS 6538.8
+02 BLUE HORIZON: pad encode RMS error 49.5 / signal RMS 6028.3
+03 GHOST STATION: pad encode RMS error 51.1 / signal RMS 6263.8
+04 PACIFIC DAWN: pad encode RMS error 59.0 / signal RMS 7496.6
+05 LIQUID SKY: pad encode RMS error 47.0 / signal RMS 5638.5
+06 ANGEL DUST: pad encode RMS error 52.3 / signal RMS 6412.9
+07 DEEP CURRENT: pad encode RMS error 60.0 / signal RMS 7725.8
+08 POLAR LIGHT: pad encode RMS error 61.0 / signal RMS 7875.2
+09 NIGHT FLIGHT: pad encode RMS error 59.4 / signal RMS 7602.6
+10 VHS DREAM: pad encode RMS error 52.8 / signal RMS 6538.7
+11 RAIN FOREST: pad encode RMS error 60.0 / signal RMS 7688.4
+12 AFTERGLOW: pad encode RMS error 52.2 / signal RMS 6451.1
+13 DARK PRESSURE: peak sample jump 39855 -> 24076
+14 HYPER CHORD: peak sample jump 39841 -> 24635
+15 LADDER BITE: peak sample jump 40727 -> 23876
+16 PARA DUB: peak sample jump 28706 -> 21239
+17 DARKSIDE SWEEP: peak sample jump 39751 -> 26886
+18 JUNCTION 94: peak sample jump 38262 -> 23289
+19 PULSE WARP: peak sample jump 39452 -> 24846
+20 SUB CIRCUIT: peak sample jump 37030 -> 23791

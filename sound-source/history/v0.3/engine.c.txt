@@ -1,0 +1,92 @@
+/* JUNGLE ROM-1 v0.3: original ADPCM chord sampler. GPL-3.0-only. */
+#include "fm1.h"
+#define NVOICE 4
+#define NP 32
+#define DL 8192
+typedef struct {const char *name;const uint8_t *pcm;uint32_t length,loop;uint8_t channels,attack,release,cutoff,space;} Patch;
+/* PCM BANK HERE */
+static volatile uint32_t held,controls,selection;
+static int patch,attack,release,cutoff,space,octave;
+typedef struct {int key,active,down,pn;int32_t env,fl,fr;uint32_t pos,step; uint32_t block[2]; int16_t cache[2][2][64];} Voice;
+static Voice v[NVOICE];
+static int16_t delayL[DL],delayR[DL];static unsigned dp;
+static uint32_t prevheld,prevselection;
+static int clamp(int x,int lo,int hi){return x<lo?lo:x>hi?hi:x;}
+static const uint32_t pitch_step[128]={743,787,834,884,936,992,1051,1113,1180,1250,1324,1403,1486,1574,1668,1767,1872,1984,2102,2227,2359,2499,2648,2805,2972,3149,3336,3535,3745,3967,4203,4453,4718,4999,5296,5611,5944,6298,6672,7069,7489,7935,8407,8906,9436,9997,10592,11221,11889,12596,13345,14138,14979,15869,16813,17813,18872,19994,21183,22443,23777,25191,26689,28276,29957,31739,33626,35626,37744,39988,42366,44885,47554,50382,53378,56552,59915,63478,67252,71251,75488,79977,84732,89771,95109,100764,106756,113104,119830,126955,134504,142502,150976,159954,169465,179542,190218,201529,213512,226208,239659,253910,269009,285005,301952,319907,338930,359084,380436,403058,427025,452417,479319,507821,538017,570010,603904,639814,677859,718167,760871,806115,854049,904834,958638,1015642,1076035,1140019};
+static void publish(void) {
+    controls=(uint32_t)attack | ((uint32_t)release<<8) | ((uint32_t)cutoff<<16) | ((uint32_t)space<<24);
+    selection=(uint32_t)patch | ((uint32_t)(octave+2)<<8);
+}
+static void load_patch(int n) {
+    patch=n; attack=patches[n].attack; release=patches[n].release; cutoff=patches[n].cutoff; space=patches[n].space;
+    publish();
+}
+static void draw(void) {
+    char s[12]; uint16_t green=RGB(170,230,130); clear(BLACK);
+    text(8,8,"JUNGLE ROM-1 v0.3",green,FONT_SMALL);
+    text(8,32,patches[patch].name,WHITE,FONT_SMALL);format_int(s,patch+1);text(200,8,s,WHITE,FONT_SMALL);
+    text(8,52,patch<12?"PAD / CHORD":"RAVE / STAB",green,FONT_SMALL);
+    const char *names[]={"K1 CUTOFF","K2 ATTACK","K3 RELEASE","K4 SPACE"};
+    int vals[]={cutoff,attack,release,space};
+    for(int j=0;j<4;j++) {int y=82+j*30; text(8,y,names[j],WHITE,FONT_SMALL);format_int(s,vals[j]);text(200,y,s,green,FONT_SMALL);rect(8,y+17,224,5,RGB(30,50,30));rect(8,y+17,vals[j]*224/100,5,green);}
+    format_int(s,octave);text(8,211,"PRESETS / OCT",WHITE,FONT_SMALL);text(160,211,s,green,FONT_SMALL);
+}
+void setup(void) { octave=0;load_patch(0);draw(); }
+void loop(void) {
+    int changed=0, d=encoder(ENC_PRESETS);if(d){load_patch(((patch+d)%NP+NP)%NP);changed=1;}
+    int *vals[]={&cutoff,&attack,&release,&space};
+    for(int j=0;j<4;j++){d=encoder(ENC_KNOB1+j);if(d){*vals[j]=clamp(*vals[j]+d*2,0,100);changed=1;}}
+    if(button_pressed(BTN_OCT_UP)){octave=clamp(octave+1,-2,1);changed=1;}
+    if(button_pressed(BTN_OCT_DOWN)){octave=clamp(octave-1,-2,1);changed=1;}
+    if(changed){publish();draw();}
+    held=keys() & 0x07ffffffu;
+}
+
+static void trigger(int key,int note,int pn){
+ int slot=-1;for(int j=0;j<NVOICE;j++)if(v[j].active&&v[j].key==key){slot=j;break;}
+ if(slot<0)for(int j=0;j<NVOICE;j++)if(!v[j].active){slot=j;break;}
+ if(slot<0){slot=0;for(int j=1;j<NVOICE;j++)if((v[slot].down&&!v[j].down)||(v[slot].down==v[j].down&&v[j].env<v[slot].env))slot=j;}
+ Voice *a=&v[slot];a->key=key;a->active=1;a->down=1;a->pn=pn;a->env=0;a->fl=a->fr=0;a->pos=0;a->block[0]=a->block[1]=0xffffffffu;a->step=pitch_step[clamp(note,0,127)];
+}
+static int32_t sat16(int32_t x){return clamp(x,-32767,32767);}
+static const int16_t steps[89]={7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767};
+static const int8_t iadj[8]={-1,-1,-1,-1,2,4,6,8};
+static void decode(const uint8_t *b,int16_t *dst){
+ int pred=(int)b[0]+((int)b[1]<<8);if(pred>=32768)pred-=65536;int ix=clamp(b[2],0,88);dst[0]=pred;
+ for(int i=0;i<63;i++){int code=(b[4+(i>>1)]>>((i&1)*4))&15,step=steps[ix],d=step>>3;if(code&4)d+=step;if(code&2)d+=step>>1;if(code&1)d+=step>>2;pred=clamp(pred+((code&8)?-d:d),-32768,32767);ix=clamp(ix+iadj[code&7],0,88);dst[i+1]=pred;}
+}
+static int cache_block(Voice *a,const Patch *p,uint32_t b){
+ int slot=b&1;if(a->block[slot]!=b){const uint8_t *src=p->pcm+b*36*p->channels;decode(src,a->cache[slot][0]);if(p->channels==2)decode(src+36,a->cache[slot][1]);a->block[slot]=b;}return slot;
+}
+static void sample_at(Voice *a,const Patch *p,uint32_t ix,int32_t *l,int32_t *r){int slot=cache_block(a,p,ix>>6);*l=a->cache[slot][0][ix&63];*r=p->channels==2?a->cache[slot][1][ix&63]:*l;}
+static int32_t interp(int32_t a,int32_t b,uint32_t frac){return a+((b-a)*(int32_t)(frac>>8))/256;}
+void audio(int32_t *out,uint32_t frames){
+ uint32_t h=held,s=selection,c=controls;int pn=s&255,oct=(int)((s>>8)&255)-2;if(pn>=NP)pn=0;
+ if(s!=prevselection){prevheld=0;for(int j=0;j<NVOICE;j++)v[j].down=0;prevselection=s;}
+ for(int j=0;j<NVOICE;j++)if(v[j].active&&!(h&(1u<<v[j].key)))v[j].down=0;
+ uint32_t newkeys=h&~prevheld;prevheld=h;
+ for(int k=0;k<KEY_COUNT;k++)if(newkeys&(1u<<k))trigger(k,KEY_FIRST_NOTE+k+oct*12,pn);
+ int at=c&255,rel=(c>>8)&255,cut=(c>>16)&255,wet=(c>>24)&255;
+ /* 0.004 to ~1.8s attack, 0.025 to ~3.5s release; Q23 envelope preserves precision. */
+ int32_t astep=8388352/(180+at*at*8),rstep=8388352/(1100+rel*rel*15);
+ int32_t coeff=140+cut*cut*3; if(coeff>31000)coeff=31000;
+ for(uint32_t i=0;i<frames;i++){
+  int32_t l=0,r=0;
+  for(int j=0;j<NVOICE;j++){
+   Voice *a=&v[j];if(!a->active)continue;const Patch *p=&patches[a->pn];
+   if(!a->down && (p->loop || (a->pos>>16)>800)){a->env-=rstep;if(a->env<=0){a->active=0;continue;}}
+   else if(a->env<8388352){a->env+=astep;if(a->env>8388352)a->env=8388352;}
+   uint32_t ix=a->pos>>16, frac=a->pos&65535u;
+   if(ix>=p->length){a->active=0;continue;}
+   uint32_t nx=ix+1;if(nx>=p->length)nx=p->loop?p->loop:ix;
+   int32_t l0,r0,l1,r1;sample_at(a,p,ix,&l0,&r0);sample_at(a,p,nx,&l1,&r1);int32_t sl=interp(l0,l1,frac),sr=interp(r0,r1,frac);
+   a->fl+=((sl-a->fl)*coeff)>>15;a->fr+=((sr-a->fr)*coeff)>>15;
+   int32_t gain=a->env>>8;int32_t vl=(a->fl*gain)>>15,vr=(a->fr*gain)>>15;l+=p->loop?vl/2:vl*3/4;r+=p->loop?vr/2:vr*3/4;
+   a->pos+=a->step;
+   uint32_t end=p->length<<16;if(a->pos>=end){if(p->loop)a->pos=p->loop*65536u+(a->pos-end)%((p->length-p->loop)*65536u);else a->active=0;}
+  }
+  int32_t el=delayL[(dp+DL-6011u)&(DL-1)],er=delayR[(dp+DL-7907u)&(DL-1)];
+  delayL[dp]=(int16_t)sat16(l+er/2);delayR[dp]=(int16_t)sat16(r+el/2);dp=(dp+1)&(DL-1);
+  out[2*i]+=sat16(l+el*wet/165);out[2*i+1]+=sat16(r+er*wet/165);
+ }
+}
