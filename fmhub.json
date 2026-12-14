@@ -1,0 +1,10 @@
+{
+  "displayname": "RAVE 93",
+  "author": "Ross Fader",
+  "what": "A hybrid jungle, hardcore and rave synthesiser with 160 presets, atmospheric pads, analogue stabs, live synthesis, bass sounds and a dual-track 32-step sequencer.",
+  "kinds": ["synth"],
+  "play": "https://rossfader93.github.io/rave93/",
+  "cheat": "https://rossfader93.github.io/rave93/rave93-user-manual.pdf",
+  "color": "#00FFE7",
+  "sounds": "own"
+}
