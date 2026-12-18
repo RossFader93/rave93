@@ -83,8 +83,8 @@
           <p class="rf-desc">From the underground. For the underground.<br>Atmospheric pads, analogue rave chords and deep jungle bass.</p>
         </div>
       </div>
-      <div class="rf-stats"><span><strong>160</strong> PRESETS</span><span><strong>02</strong> ENGINES</span><span><strong>32</strong> STEPS</span><span><strong>06</strong> BANKS</span></div>
-      <div class="rf-status"><b>DEVELOPMENT PREVIEW</b> // Try the browser emulator. Hardware compatibility and release checks are ongoing.</div>
+      <div class="rf-stats"><span><strong>160</strong> PRESETS</span><span><strong>02</strong> ENGINES</span><span><strong>128</strong> STEPS</span><span><strong>06</strong> BANKS</span></div>
+      <div class="rf-status"><b>V1.2.0 // HARDWARE-TESTED BETA</b> // 128-step sequencer, eight pattern slots. Try the emulator before installing.</div>
     </section>
 
     <section id="buildlog" class="buildlog" hidden>
@@ -119,7 +119,7 @@
       <!-- ---------------------------------------------------------------- install -->
       <section id="tab-install" class="tab" hidden>
         <h1>Install RAVE 93 on the FM-1</h1>
-        <div class="rf-notice"><strong>Development preview — not a stable public release.</strong> Hardware compatibility has not been fully verified. Back up your original firmware and saved projects and confirm your recovery method before attempting installation.</div>
+        <div class="rf-notice"><strong>Public beta — use at your own risk.</strong> Tested on one original-flash FM-1. Newer flash hardware, although recognised in code, has not been physically tested. Back up your original firmware and saved projects and confirm your recovery method before attempting installation.</div>
         <p>Connect the FM-1 directly to this computer with a USB data cable, close other apps that use MIDI, and use Chrome or Edge. Do not unplug it while writing. Installing firmware is at your own risk.</p>
         <div class="card">
           <h2>This project</h2>
@@ -168,12 +168,14 @@
         <div class="card">
           <h2>Back to the official firmware</h2>
           <ol>
-            <li>Download M-VAVE's FM-1 V15: <a href="https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/firmware/FM-1.fwsc">FM-1.fwsc</a> (or from <a href="https://www.m-vave.com/download" target="_blank" rel="noopener">m-vave.com/download</a>).</li>
+            <li>Download the exact <a href="https://github.com/m-vave/fm1_open/blob/main/sdk/firmware/FM-1_015.fwsc" target="_blank" rel="noopener">M-VAVE V15 recovery file (FM-1_015.fwsc)</a> using Download raw file on GitHub. The general M-VAVE download may offer V16 instead; the V15 checksum check is intentional.</li>
             <li>Choose it here (it is checked before anything is written): <input type="file" id="stockfile" accept=".fwsc" /></li>
             <li>Connect the FM-1, normally or in the USB rescue, and press the button.</li>
           </ol>
           <button id="installstock" class="primary" disabled>Install the official firmware</button>
           <p id="stockinfo" class="dim"></p>
+          <p>After restarting, verify <code>FM-1_015</code> with Check on the Install tab. A refused package check does not mean a new firmware was written.</p>
+          <p>If V15 verification stops and Check still identifies RAVE 93, do not bypass the safety check. On our test unit the following alternative worked: download <a href="https://github.com/hugelton/Felucca/releases/tag/v1.8.5" target="_blank" rel="noopener">Felucca v1.8.5</a>, install its <code>.fwsc</code> via Another firmware file, verify <code>FM-1_918</code>, then use the verified V15 file above. A later direct RAVE 93 to V15 restoration also succeeded. Switching firmware can erase saved projects.</p>
         </div>
         <div class="card">
           <h2>Nothing reaches it</h2>
@@ -206,7 +208,7 @@
           <p class="rf-kicker">02 // Operator's handbook</p>
           <h3>USER MANUAL</h3>
           <p>Eight pages of controls, sound editing, sequencing, storage, preset listings and recovery guidance.</p>
-          <p class="rf-note">v1.1.2 Beta release candidate. Initial physical hardware testing passed. Final release checks are ongoing.</p>
+          <p class="rf-note">v1.2.0 User Manual: 128-step sequencer, eight pattern slots and tested recovery guidance.</p>
           <div class="rf-links">
             <a class="rf-link" href="rave93-user-manual.pdf" target="_blank" rel="noopener">Read manual (PDF)</a>
             <a class="rf-link rf-pink" href="rave93-user-manual.pdf" download>Download PDF</a>
@@ -215,8 +217,12 @@
         <article class="rf-resource-card">
           <p class="rf-kicker">03 // Firmware releases</p>
           <h3>FIRMWARE DOWNLOADS</h3>
-          <p>Standalone release packages will be listed here when hardware and recovery testing, identity and licensing checks are complete.</p>
-          <span class="rf-release-status">PUBLIC BETA NOT YET RELEASED</span>
+          <p>Version 1.2.0: 160 presets, 128 steps and eight saved patterns. Read the recovery instructions and back up your settings before installing.</p>
+          <div class="rf-links">
+            <a class="rf-link" href="https://github.com/RossFader93/rave93/releases" target="_blank" rel="noopener">GitHub releases</a>
+            <a class="rf-link rf-pink" href="#install">Browser installer</a>
+          </div>
+          <p class="rf-note">Verify the release package's SHA-256 in the release notes. Public beta; no warranty.</p>
         </article>
         <article class="rf-resource-card">
           <p class="rf-kicker">04 // Artist channel</p>
