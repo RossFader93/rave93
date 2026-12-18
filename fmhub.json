@@ -1,13 +1,14 @@
 {
-  "displayname": "RAVE 93",
-  "author": "Ross Fader",
-  "what": "Hybrid jungle, hardcore and rave synthesiser with 160 presets, atmospheric pads, analogue stabs, live synthesis, deep bass, a 128-step two-track sequencer and eight pattern slots.",
-  "kinds": [
-    "synth"
-  ],
-  "play": "https://rossfader93.github.io/rave93/#emulator",
-  "cheat": "https://rossfader93.github.io/rave93/rave93-user-manual.pdf",
-  "color": "#00FFE7",
-  "sounds": "own",
-  "image": "docs/card.png"
+    "displayname":  "RAVE 93",
+    "author":  "Ross Fader",
+    "what":  "Hybrid jungle, hardcore and rave synthesiser with 160 presets, atmospheric pads, analogue stabs, live synthesis, deep bass, a 128-step two-track sequencer and eight pattern slots.",
+    "kinds":  [
+                  "synth"
+              ],
+    "play":  "https://rossfader93.github.io/rave93/#emulator",
+    "cheat":  "https://rossfader93.github.io/rave93/rave93-user-manual.pdf",
+    "color":  "#00FFE7",
+    "sounds":  "own",
+    "image":  "docs/card.png",
+    "verify":  "hub-c42bb031"
 }
