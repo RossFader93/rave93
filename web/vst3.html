@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ROSS FADER // RAVE 93 Native — free Windows x64 VST3 synthesiser with 160 original jungle and rave presets and live MIDI chord identification.">
-<title>RAVE 93 NATIVE // Ross Fader — Windows VST3</title>
+<meta name="description" content="ROSS FADER // RAVE 93 Native — free four-layer Windows x64 VST3 synthesiser with 160 native presets, 12 MUTATOR hoover and Mentasm-style patches, rhythmic chopper and live MIDI chord display.">
+<title>RAVE 93 NATIVE v0.4.1 // Ross Fader — VST3</title>
 <style>
 :root{color-scheme:dark;--bg:#090d19;--panel:#111a29;--line:#33445c;--aqua:#42f9db;--pink:#ff5bac;--text:#ecf6f8;--muted:#a7b9c8;--yellow:#f9dd7e;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
@@ -21,7 +21,7 @@ nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 nav a{font:600 13px/1.4 var(--mono);text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--aqua)}
 main{max-width:1200px;margin:auto;padding:30px 24px 40px}
-.hero{display:grid;grid-template-columns:minmax(280px,.95fr) minmax(0,1.4fr);gap:28px;align-items:center;padding:32px 0 38px;border-bottom:2px solid var(--aqua)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:38px;align-items:center;padding:28px 0 38px;border-bottom:2px solid var(--aqua)}
 .eyebrow{font:bold 12px/1.45 var(--mono);letter-spacing:.13em;color:var(--pink);text-transform:uppercase;margin:0 0 12px}
 h1{font-family:Impact,'Arial Black',Arial,sans-serif;font-weight:900;font-style:italic;font-size:clamp(55px,6.3vw,92px);line-height:.94;margin:0 0 12px;letter-spacing:-.045em;color:var(--aqua);text-shadow:4px 4px 0 var(--pink)}
 h1 span{display:block;color:var(--text);font-size:.57em;letter-spacing:.02em;text-shadow:3px 3px 0 #723260;margin-top:10px}
@@ -37,13 +37,26 @@ p{margin:0 0 14px}
 .button:hover{background:#a0ffee;color:#081525}
 .button.secondary{background:transparent;color:var(--pink);border-color:var(--pink);box-shadow:4px 4px 0 #522a4a}
 .button.secondary:hover{background:var(--pink);color:var(--bg)}
+.button.paypal{background:var(--yellow);border-color:var(--yellow);color:var(--bg);box-shadow:4px 4px 0 #665b37}
+.button.paypal:hover{background:#fff2b4;border-color:#fff2b4}
+.cover{max-width:480px;margin:auto;width:100%;padding:8px;border:1px solid var(--line);background:#070a14;box-shadow:6px 6px 0 #392244}
+.cover img{display:block;width:100%;height:auto}
+.section-heading{padding-top:24px}
+.showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:0 0 28px}
+.showcase .preview a{display:block}
+.showcase .preview figure{margin:0}
+.showcase .preview figcaption strong{display:block;color:var(--text);font-size:13px;margin-bottom:7px}
+.support{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:20px 0 26px;padding:24px;border:1px solid var(--line);border-left:4px solid var(--yellow);background:#1c182b}
+.support>div{flex:1 1 300px}
+.support p:last-child{margin-bottom:0;color:var(--muted)}
+.support .button{flex:none}
 .small{color:var(--muted);font-size:12px}
 .preview{margin:0;min-width:0;padding:9px;border:1px solid var(--line);background:#0c1322;box-shadow:6px 6px 0 #203344}
 .preview img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 .preview figcaption{font:11px/1.4 var(--mono);color:var(--muted);padding:10px 4px 2px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:26px 0}
 .feature{padding:20px;border-top:2px solid var(--pink);background:var(--panel);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.feature:nth-child(2){border-top-color:var(--aqua)}
+.feature:nth-child(2n){border-top-color:var(--aqua)}
 .feature p{color:var(--muted);margin:0;font-size:14px}
 .details{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px 0}
 .block{border:1px solid var(--line);padding:26px;background:var(--panel);min-width:0}
@@ -63,8 +76,8 @@ code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere;color:var(--a
 .source-links{display:flex;gap:14px;flex-wrap:wrap;font:600 13px/1.5 var(--mono)}
 footer{border-top:1px solid var(--line);padding:24px;color:var(--muted);font-size:13px;text-align:center}
 footer a{margin:0 4px}
-@media(max-width:790px){.hero,.details{grid-template-columns:1fr}.hero{padding-top:8px}.features{grid-template-columns:1fr}.preview{margin-top:5px}main{padding-inline:18px}.nav{padding-inline:18px}}
-@media(max-width:430px){.block{padding:17px}.button{width:100%}.nav nav{gap:12px}.brand img{width:38px;height:38px}}
+@media(max-width:790px){.hero,.details,.showcase{grid-template-columns:1fr}.hero{padding-top:8px;gap:18px}.features{grid-template-columns:repeat(2,minmax(0,1fr))}.preview{margin-top:5px}main{padding-inline:18px}.nav{padding-inline:18px}.cover{max-width:480px}}
+@media(max-width:520px){.features{grid-template-columns:1fr}.block,.support{padding:17px}.button{width:100%}.nav nav{gap:12px}.brand img{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -74,7 +87,9 @@ footer a{margin:0 4px}
   <a class="brand" href="./"><img src="rave93-native-logo.png" alt="Ross Fader logo" width="46" height="46">ROSS FADER // RAVE 93</a>
   <nav aria-label="Site navigation">
    <a href="./">FM-1 firmware</a>
+   <a href="#features">Features</a>
    <a href="#installation">Installation</a>
+   <a href="#support">Support</a>
    <a href="https://github.com/RossFader93/rave93-vst3" target="_blank" rel="noopener">Source</a>
   </nav>
  </div>
@@ -82,37 +97,57 @@ footer a{margin:0 4px}
 <main>
  <section class="hero" aria-labelledby="rave-title">
   <div>
-   <p class="eyebrow">Jungle technology / v0.3.0</p>
+   <p class="eyebrow">Jungle technology / v0.4.1</p>
    <h1 id="rave-title">RAVE 93<span>NATIVE</span></h1>
-   <p class="lead">Original jungle pads, rave chord stabs, analogue-style synthesis and bass — inside your DAW. No FM-1 hardware required.</p>
-   <div class="pills" aria-label="Compatibility"><span class="pill beta">PUBLIC BETA</span><span class="pill">WINDOWS X64</span><span class="pill">VST3</span><span class="pill">160 PRESETS</span></div>
+   <p class="lead">Four simultaneous sound layers combine original atmospheric pads, rave chord stabs, analogue-style bass and the new MUTATOR hoover and Mentasm-style synthesiser. All inside your DAW, with no FM-1 hardware required.</p>
+   <div class="pills" aria-label="Compatibility"><span class="pill beta">PUBLIC BETA</span><span class="pill">WINDOWS X64</span><span class="pill">VST3</span><span class="pill">160 NATIVE PRESETS</span><span class="pill">12 MUTATOR PATCHES</span><span class="pill">4 LAYERS</span></div>
    <div class="actions">
-    <a class="button" href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.3.0/RAVE93Native-v0.3.0-Windows-x64.zip">Download Windows VST3</a>
-    <a class="button secondary" href="https://github.com/RossFader93/rave93-vst3/releases/tag/v0.3.0">Release notes</a>
+    <a class="button" href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.4.1/RAVE93Native-v0.4.1-Windows-x64.zip">Download V0.4.1 Windows VST3</a>
+    <a class="button secondary" href="https://github.com/RossFader93/rave93-vst3/releases/tag/v0.4.1">Release notes</a>
+    <a class="button paypal" href="https://paypal.me/RossFader93" target="_blank" rel="noopener noreferrer">Donate via PayPal ↗</a>
    </div>
-   <p class="small">Free, open source • 1.7 MB ZIP • Tested in Cubase on Windows. Other DAWs are not yet validated.</p>
+   <p class="small">Free, open source • Optional contributions • Tested in Cubase on Windows x64. Other DAWs are not yet validated.</p>
   </div>
-  <figure class="preview">
-   <img src="rave93-native-preview.png" alt="RAVE 93 Native interface preview showing the Deep Orbit patch, overlapping C minor ninth and D minor ninth voicings, and aqua input notes with pink generated pitches" width="1024" height="760">
-   <figcaption>Editor preview — two overlapping factory chord voicings.</figcaption>
-  </figure>
+  <div class="cover">
+   <img src="rave93-native-v041-cover.webp" width="1254" height="1254" alt="RAVE 93 Native VST3 promotional artwork, aqua and magenta rave lettering with Ross Fader emblem and stylised synthesiser controls">
+  </div>
  </section>
- <section class="features" aria-label="Instrument features">
-  <article class="feature"><h3>160 original sounds</h3><p>Search atmospheric pads, sampled rave stabs, analogue chords and bass. Sustained pads retain their crossfade loops.</p></article>
-  <article class="feature"><h3>See the chords you play</h3><p>Live MIDI-driven root names, generated notes and up to four simultaneous voicings. Aqua for input notes; pink for chord pitches.</p></article>
-  <article class="feature"><h3>Native DAW workflow</h3><p>Automatable cutoff, attack, release, space and output. Cubase MIDI playback, project state and offline WAV export tested.</p></article>
+ <section id="features" aria-labelledby="features-title">
+  <div class="section-heading"><h2 id="features-title">Build your own rave sound</h2></div>
+  <div class="features">
+   <article class="feature"><h3>Four simultaneous layers</h3><p>Three independently selectable native preset layers plus MUTATOR, with four MIDI voices per layer. Set level, stereo balance and keyboard range for each.</p></article>
+   <article class="feature"><h3>160 original sounds</h3><p>Atmospheric jungle pads, rave chord stabs, analogue-style chords and bass. Search the complete original bank in each native layer.</p></article>
+   <article class="feature"><h3>MUTATOR / hoover machine</h3><p>12 factory starting patches with Alpha Juno-inspired PWM saw/pulse, detuned octave saw stack, continuous morph and pitch sweep/rebound. Four dedicated Mentasm variations.</p></article>
+   <article class="feature"><h3>Tempo-synchronised chopper</h3><p>Shape a shared 16-step pattern with division, gate and swing. Each layer has its own chop depth; chop pads even if MUTATOR is switched off.</p></article>
+   <article class="feature"><h3>Modulation and stereo FX</h3><p>Tweak PWM, detune, pitch shape, filter, drive, chorus and echo. Native tone offsets and live MIDI chord voicing remain available.</p></article>
+   <article class="feature"><h3>Native DAW workflow</h3><p>Automatable controls, audition keyboard, project recall, independent instances and offline WAV export tested in Cubase on Windows.</p></article>
+  </div>
+ </section>
+ <section aria-labelledby="editor-title">
+  <h2 id="editor-title">Inside RAVE 93 Native</h2>
+  <div class="showcase">
+   <figure class="preview">
+    <a href="rave93-native-v041-mutator.png"><img src="rave93-native-v041-mutator.png" alt="MUTATOR editor showing oscillator morph, PWM, pitch and filter controls, 12 factory patches and the 16-step chopper" width="1024" height="760" loading="lazy"></a>
+    <figcaption><strong>MUTATOR // Hoovers and Mentasm</strong>MENTASM 91, DARK MENTASM, MUTATED MENTASM and MENTASM CHOP, plus eight earlier starting patches.</figcaption>
+   </figure>
+   <figure class="preview">
+    <a href="rave93-native-v041-mixer.png"><img src="rave93-native-v041-mixer.png" alt="RAVE 93 Native four-layer mixer with independent on-off, level, pan, low and high keys, and chop controls" width="1024" height="760" loading="lazy"></a>
+    <figcaption><strong>MIXER // Independent sound layers</strong>Choose any combination of Layer A, B, C and MUTATOR. Balance and key-split each sound.</figcaption>
+   </figure>
+  </div>
+  <p class="small">Images are development editor renders, not captures of Cubase. Select an image to view it at full size.</p>
  </section>
  <div class="details">
   <section class="block" id="installation" aria-labelledby="installation-title">
    <h2 id="installation-title">Install in your DAW</h2>
    <ol>
-    <li>Download and extract the Windows ZIP.</li>
-    <li>Close your DAW.</li>
-    <li>Copy the entire <code>RAVE93Native.vst3</code> folder into <code>C:Program FilesCommon FilesVST3</code>.</li>
-    <li>Reopen your DAW, rescan plugins if needed and add RAVE 93 as an instrument track.</li>
+    <li>Download and extract the v0.4.1 Windows ZIP.</li>
+    <li>Close your DAW. Back up any older RAVE 93 VST3 bundle outside the plugin scan path, and back up your projects.</li>
+    <li>Copy the entire <code>RAVE93Native.vst3</code> folder into <code>C:\Program Files\Common Files\VST3</code>. Do not copy just the inner binary.</li>
+    <li>Reopen your DAW, rescan plugins if needed and add RAVE 93 as an instrument track. When upgrading, test a copy of an older project before saving over it.</li>
    </ol>
-   <p class="small">Windows 64-bit only. This first beta is unsigned; macOS and other operating systems are not supported. Retain a backup of any older version.</p>
-   <a href="https://github.com/RossFader93/rave93-vst3/releases/tag/v0.3.0">Full release and installation information</a>
+   <p class="small">Windows 64-bit VST3 public beta, unsigned. The macOS build is not available yet; other operating systems and DAWs remain unvalidated. Older Cubase project compatibility passed the owner test.</p>
+   <a href="https://github.com/RossFader93/rave93-vst3/releases/tag/v0.4.1">Full release and installation information</a>
   </section>
   <section class="block" aria-labelledby="explorer-title">
    <h2 id="explorer-title">Explore a factory voicing</h2>
@@ -137,12 +172,19 @@ footer a{margin:0 4px}
    </div>
   </section>
  </div>
+ <section class="support" id="support" aria-labelledby="support-title">
+  <div>
+   <h2 id="support-title">Support the underground</h2>
+   <p>Help Ross Fader keep developing independent jungle technology. Contributions are entirely optional — all RAVE 93 firmware and plugins remain free and open source.</p>
+  </div>
+  <a class="button paypal" href="https://paypal.me/RossFader93" target="_blank" rel="noopener noreferrer">Donate via PayPal ↗</a>
+ </section>
  <section class="source" aria-labelledby="source-title">
   <h2 id="source-title">Source and verification</h2>
   <p>Release source includes the pinned DPF and Pugl dependencies. The SHA-256 file verifies both release ZIPs. Native is separate from the FM-1 firmware and does not flash your hardware.</p>
   <div class="source-links">
-   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.3.0/RAVE93Native-v0.3.0-complete-source.zip">Complete source ZIP</a>
-   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.3.0/SHA256SUMS.txt">SHA-256 checksums</a>
+   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.4.1/RAVE93Native-v0.4.1-complete-source.zip">Complete source ZIP</a>
+   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.4.1/SHA256SUMS.txt">SHA-256 checksums</a>
    <a href="https://github.com/RossFader93/rave93-vst3">GitHub source</a>
    <a href="./">FM-1 emulator and installer</a>
   </div>
