@@ -1,0 +1,2 @@
+# Preserve PDF bytes on Windows checkouts.
+*.pdf binary
