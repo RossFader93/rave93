@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ROSS FADER // RAVE 93 Native — free five-layer Windows x64 VST3 synthesiser with 160 native presets, 12 MUTATOR patches and six PCM rave pianos.">
+<meta name="description" content="ROSS FADER // RAVE 93 Native — free five-layer VST3 synthesiser for Windows x64 and experimental macOS Universal with 160 native presets, 12 MUTATOR patches and six PCM rave pianos.">
 <title>RAVE 93 NATIVE v0.5.1 // Ross Fader — VST3</title>
 <style>
 :root{color-scheme:dark;--bg:#090d19;--panel:#111a29;--line:#33445c;--aqua:#42f9db;--pink:#ff5bac;--text:#ecf6f8;--muted:#a7b9c8;--yellow:#f9dd7e;--mono:ui-monospace,Consolas,monospace}
@@ -101,14 +101,15 @@ footer a{margin:0 4px}
    <p class="eyebrow">Jungle technology / v0.5.1</p>
    <h1 id="rave-title">RAVE 93<span>NATIVE</span></h1>
    <p class="lead">Five simultaneous sound layers combine atmospheric jungle pads, rave chord stabs, analogue-style bass, MUTATOR hoovers and Mentasm-style sounds, and the new PIANO SYNDICATE MKIII. All inside your DAW, with no FM-1 hardware required.</p>
-   <div class="pills" aria-label="Compatibility"><span class="pill beta">PUBLIC BETA</span><span class="pill">WINDOWS X64</span><span class="pill">VST3</span><span class="pill">160 NATIVE PRESETS</span><span class="pill">12 MUTATOR PATCHES</span><span class="pill">6 PCM PIANOS</span><span class="pill">5 LAYERS</span></div>
+   <div class="pills" aria-label="Compatibility"><span class="pill beta">PUBLIC BETA</span><span class="pill">WINDOWS X64</span><span class="pill beta">MACOS EXPERIMENTAL</span><span class="pill">VST3</span><span class="pill">160 NATIVE PRESETS</span><span class="pill">12 MUTATOR PATCHES</span><span class="pill">6 PCM PIANOS</span><span class="pill">5 LAYERS</span></div>
    <div class="actions">
     <a class="button" href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.5.1/RAVE93Native-v0.5.1-Windows-x64.zip">Download V0.5.1 Windows VST3</a>
+    <a class="button secondary" href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.5.1/RAVE93Native-v0.5.1-macOS-Universal-EXPERIMENTAL.zip">Download V0.5.1 Mac VST3 (experimental)</a>
     <a class="button secondary" href="RAVE93_Native_v0.5.1_User_Manual.pdf" download>Download User Manual (PDF)</a>
     <a class="button secondary" href="https://github.com/RossFader93/rave93-vst3/releases/tag/v0.5.1">Release notes</a>
     <a class="button paypal" href="https://paypal.me/RossFader93" target="_blank" rel="noopener noreferrer">Donate via PayPal ↗</a>
    </div>
-   <p class="small">Free, open source • Optional contributions • Tested in Cubase on Windows x64. Other DAWs and Mac are not yet validated.</p>
+   <p class="small">Free, open source • Optional contributions • Tested in Cubase on Windows x64. The Mac Universal build is compiled and verified for Intel and Apple Silicon, but not yet tested in a Mac DAW. <a href="#macos-testing">Mac installation and testing notes</a>.</p>
   </div>
   <div class="cover">
    <a href="rave93-native-v051-piano.webp"><img src="rave93-native-v051-piano.webp" width="1013" height="781" alt="PIANO SYNDICATE in Cubase, with six factory patches and PCM bank ready"></a><p class="small" style="margin:8px 3px 2px">Actual v0.5.1 Cubase capture — edited REAL GRAND settings.</p>
@@ -158,16 +159,28 @@ footer a{margin:0 4px}
  </section>
  <div class="details">
   <section class="block" id="installation" aria-labelledby="installation-title">
-   <h2 id="installation-title">Install in your DAW</h2>
+   <h2 id="installation-title">Install on Windows</h2>
    <ol>
     <li>Download and extract the v0.5.1 Windows ZIP.</li>
     <li>Close your DAW. Back up any older RAVE 93 VST3 bundle outside the plugin scan path, and back up your projects.</li>
     <li>Copy the entire <code>RAVE93Native.vst3</code> folder into <code>C:\Program Files\Common Files\VST3</code>. Do not copy just the inner binary: the piano sample banks and licences must remain in <code>Contents/Resources</code>.</li>
     <li>Reopen your DAW, rescan plugins if needed and add RAVE 93 as an instrument track. When upgrading, test a copy of an older project before saving over it.</li>
    </ol>
-   <p class="small">Windows 64-bit VST3 public beta, unsigned. The Mac workflow is experimental; no Mac download is available yet. The project owner confirmed piano playback, factory reset and saved-project recall in Cubase. Other hosts remain unvalidated.</p>
+   <p class="small">Windows 64-bit VST3 public beta, unsigned. The project owner confirmed piano playback, factory reset and saved-project recall in Cubase. Other Windows hosts remain unvalidated.</p>
    <p><a href="RAVE93_Native_v0.5.1_User_Manual.pdf" download>Download the 14-page user manual (PDF)</a> — installation, the five-layer mixer, PCM piano sound design, MUTATOR, chord modes, chopper and the full native preset index.</p>
    <a href="https://github.com/RossFader93/rave93-vst3/releases/tag/v0.5.1">Full release and installation information</a>
+  </section>
+  <section class="block" id="macos-testing" aria-labelledby="macos-title">
+   <h2 id="macos-title">Install on Mac — experimental</h2>
+   <p><strong>Community test build:</strong> Universal VST3 for Intel and Apple Silicon. The build checks both architectures and the piano sample data; real-world DAW compatibility and minimum supported macOS versions have not been established.</p>
+   <p class="small">Ad-hoc signed, not Developer ID signed or Apple-notarised. macOS or your DAW may refuse to load it. If blocked, report the exact message; do not disable system security. VST3 only — no Audio Unit for Logic Pro.</p>
+   <ol>
+    <li>Download the Mac ZIP and extract it on your Mac. Read MACOS_TESTING.md and verify the included checksums.</li>
+    <li>Close your DAW and back up existing RAVE 93 plugins and projects. In Finder, use Go → Go to Folder and enter <code>~/Library/Audio/Plug-Ins/VST3/</code> (create the VST3 folder if needed).</li>
+    <li>Copy the entire <code>RAVE93Native.vst3</code> bundle into that folder, retaining all resources. Reopen your VST3-capable DAW and rescan if needed.</li>
+    <li>Test in a new project first: scan/open, PCM BANK READY, six piano presets, all five layers, chopper, automation, project recall and offline rendering.</li>
+   </ol>
+   <p><a href="https://github.com/RossFader93/rave93-vst3/issues">Report your Mac test results on GitHub</a> — include macOS version, Intel or Apple Silicon, DAW and version, and any error messages.</p>
   </section>
   <section class="block" aria-labelledby="explorer-title">
    <h2 id="explorer-title">Explore a factory voicing</h2>
@@ -201,10 +214,12 @@ footer a{margin:0 4px}
  </section>
  <section class="source" aria-labelledby="source-title">
   <h2 id="source-title">Source and verification</h2>
-  <p>Release source includes the exact tested source commit, PCM bank and pinned DPF and Pugl dependencies. The SHA-256 file verifies both release ZIPs. Native is separate from the FM-1 firmware and does not flash your hardware.</p>
+  <p>Each platform has a corresponding source archive with its build commit, PCM bank and pinned DPF and Pugl dependencies. Use the separate SHA-256 manifests to check the Windows and experimental Mac release ZIPs. Native is separate from the FM-1 firmware and does not flash your hardware.</p>
   <div class="source-links">
-   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.5.1/RAVE93Native-v0.5.1-complete-source.zip">Complete source ZIP</a>
-   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.5.1/SHA256SUMS.txt">SHA-256 checksums</a>
+   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.5.1/RAVE93Native-v0.5.1-complete-source.zip">Windows complete source ZIP</a>
+   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.5.1/SHA256SUMS.txt">Windows SHA-256 checksums</a>
+   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.5.1/RAVE93Native-v0.5.1-macOS-complete-source.zip">Mac complete source ZIP</a>
+   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.5.1/SHA256SUMS-macOS-EXPERIMENTAL.txt">Mac SHA-256 checksums</a>
    <a href="https://github.com/RossFader93/rave93-vst3">GitHub source</a>
    <a href="./">FM-1 emulator and installer</a>
   </div>
