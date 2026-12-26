@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ROSS FADER // RAVE 93 Native — free four-layer Windows x64 VST3 synthesiser with 160 native presets, 12 MUTATOR hoover and Mentasm-style patches, rhythmic chopper and live MIDI chord display.">
-<title>RAVE 93 NATIVE v0.4.1 // Ross Fader — VST3</title>
+<meta name="description" content="ROSS FADER // RAVE 93 Native — free five-layer Windows x64 VST3 synthesiser with 160 native presets, 12 MUTATOR patches and six PCM rave pianos.">
+<title>RAVE 93 NATIVE v0.5.1 // Ross Fader — VST3</title>
 <style>
 :root{color-scheme:dark;--bg:#090d19;--panel:#111a29;--line:#33445c;--aqua:#42f9db;--pink:#ff5bac;--text:#ecf6f8;--muted:#a7b9c8;--yellow:#f9dd7e;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
@@ -72,7 +72,7 @@ code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere;color:var(--a
 .notes{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0}
 .notes span{background:#261c37;color:var(--pink);border:1px solid #573555;padding:8px 11px;font-family:var(--mono);font-weight:bold}
 .notes span:first-child{border-color:var(--aqua);color:var(--aqua);background:#15313c}
-.source{border-top:1px solid var(--line);padding:27px 0}
+.piano-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));gap:12px;margin:15px 0}.piano-list h3{color:var(--yellow)}.audition{margin:18px 0 32px}.audition audio{width:100%;max-width:650px;height:44px;margin:8px 0 12px}.audition p:last-child{margin-bottom:0}.source{border-top:1px solid var(--line);padding:27px 0}
 .source-links{display:flex;gap:14px;flex-wrap:wrap;font:600 13px/1.5 var(--mono)}
 footer{border-top:1px solid var(--line);padding:24px;color:var(--muted);font-size:13px;text-align:center}
 footer a{margin:0 4px}
@@ -88,6 +88,7 @@ footer a{margin:0 4px}
   <nav aria-label="Site navigation">
    <a href="./">FM-1 firmware</a>
    <a href="#features">Features</a>
+   <a href="#piano-syndicate">Pianos</a>
    <a href="#installation">Installation</a>
    <a href="#support">Support</a>
    <a href="https://github.com/RossFader93/rave93-vst3" target="_blank" rel="noopener">Source</a>
@@ -97,34 +98,51 @@ footer a{margin:0 4px}
 <main>
  <section class="hero" aria-labelledby="rave-title">
   <div>
-   <p class="eyebrow">Jungle technology / v0.4.1</p>
+   <p class="eyebrow">Jungle technology / v0.5.1</p>
    <h1 id="rave-title">RAVE 93<span>NATIVE</span></h1>
-   <p class="lead">Four simultaneous sound layers combine original atmospheric pads, rave chord stabs, analogue-style bass and the new MUTATOR hoover and Mentasm-style synthesiser. All inside your DAW, with no FM-1 hardware required.</p>
-   <div class="pills" aria-label="Compatibility"><span class="pill beta">PUBLIC BETA</span><span class="pill">WINDOWS X64</span><span class="pill">VST3</span><span class="pill">160 NATIVE PRESETS</span><span class="pill">12 MUTATOR PATCHES</span><span class="pill">4 LAYERS</span></div>
+   <p class="lead">Five simultaneous sound layers combine atmospheric jungle pads, rave chord stabs, analogue-style bass, MUTATOR hoovers and Mentasm-style sounds, and the new PIANO SYNDICATE MKIII. All inside your DAW, with no FM-1 hardware required.</p>
+   <div class="pills" aria-label="Compatibility"><span class="pill beta">PUBLIC BETA</span><span class="pill">WINDOWS X64</span><span class="pill">VST3</span><span class="pill">160 NATIVE PRESETS</span><span class="pill">12 MUTATOR PATCHES</span><span class="pill">6 PCM PIANOS</span><span class="pill">5 LAYERS</span></div>
    <div class="actions">
-    <a class="button" href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.4.1/RAVE93Native-v0.4.1-Windows-x64.zip">Download V0.4.1 Windows VST3</a>
-    <a class="button secondary" href="RAVE93_Native_v0.4.1_User_Manual.pdf" download>Download User Manual (PDF)</a>
-    <a class="button secondary" href="https://github.com/RossFader93/rave93-vst3/releases/tag/v0.4.1">Release notes</a>
+    <a class="button" href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.5.1/RAVE93Native-v0.5.1-Windows-x64.zip">Download V0.5.1 Windows VST3</a>
+    <a class="button secondary" href="RAVE93_Native_v0.5.1_User_Manual.pdf" download>Download User Manual (PDF)</a>
+    <a class="button secondary" href="https://github.com/RossFader93/rave93-vst3/releases/tag/v0.5.1">Release notes</a>
     <a class="button paypal" href="https://paypal.me/RossFader93" target="_blank" rel="noopener noreferrer">Donate via PayPal ↗</a>
    </div>
-   <p class="small">Free, open source • Optional contributions • Tested in Cubase on Windows x64. Other DAWs are not yet validated.</p>
+   <p class="small">Free, open source • Optional contributions • Tested in Cubase on Windows x64. Other DAWs and Mac are not yet validated.</p>
   </div>
   <div class="cover">
-   <img src="rave93-native-v041-cover.webp" width="1254" height="1254" alt="RAVE 93 Native VST3 promotional artwork, aqua and magenta rave lettering with Ross Fader emblem and stylised synthesiser controls">
+   <a href="rave93-native-v051-piano.webp"><img src="rave93-native-v051-piano.webp" width="1013" height="781" alt="PIANO SYNDICATE in Cubase, with six factory patches and PCM bank ready"></a><p class="small" style="margin:8px 3px 2px">Actual v0.5.1 Cubase capture — edited REAL GRAND settings.</p>
   </div>
  </section>
  <section id="features" aria-labelledby="features-title">
   <div class="section-heading"><h2 id="features-title">Build your own rave sound</h2></div>
   <div class="features">
-   <article class="feature"><h3>Four simultaneous layers</h3><p>Three independently selectable native preset layers plus MUTATOR, with four MIDI voices per layer. Set level, stereo balance and keyboard range for each.</p></article>
+   <article class="feature"><h3>Five simultaneous layers</h3><p>Three native layers plus MUTATOR and PIANO. Set level, balance, keyboard range and chop depth for each. Piano has up to 32 sounding pitches.</p></article>
    <article class="feature"><h3>160 original sounds</h3><p>Atmospheric jungle pads, rave chord stabs, analogue-style chords and bass. Search the complete original bank in each native layer.</p></article>
    <article class="feature"><h3>MUTATOR / hoover machine</h3><p>12 factory starting patches with Alpha Juno-inspired PWM saw/pulse, detuned octave saw stack, continuous morph and pitch sweep/rebound. Four dedicated Mentasm variations.</p></article>
-   <article class="feature"><h3>Tempo-synchronised chopper</h3><p>Shape a shared 16-step pattern with division, gate and swing. Each layer has its own chop depth; chop pads even if MUTATOR is switched off.</p></article>
+   <article class="feature"><h3>Tempo-synchronised chopper</h3><p>Shape a shared 16-step pattern with division, gate and swing. Chop pads, piano, stabs or bass even if MUTATOR is switched off.</p></article>
    <article class="feature"><h3>Modulation and stereo FX</h3><p>Tweak PWM, detune, pitch shape, filter, drive, chorus and echo. Native tone offsets and live MIDI chord voicing remain available.</p></article>
-   <article class="feature"><h3>Native DAW workflow</h3><p>Automatable controls, audition keyboard, project recall, independent instances and offline WAV export tested in Cubase on Windows.</p></article>
+   <article class="feature"><h3>PIANO SYNDICATE MKIII</h3><p>Six stereo PCM pianos, 90 recordings at three playing strengths, 14 chord modes and tone-shaping, crunch and spatial effects.</p></article>
   </div>
  </section>
- <section aria-labelledby="editor-title">
+ <section id="piano-syndicate" aria-labelledby="piano-title" class="piano-section">
+  <div class="section-heading"><h2 id="piano-title">PIANO SYNDICATE MKIII</h2><p class="lead">A dedicated piano layer built from multisampled acoustic recordings, shaped for early rave, house, jungle and hardcore.</p></div>
+  <div class="piano-list">
+   <article class="feature"><h3>REAL GRAND</h3><p>Natural stereo acoustic piano.</p></article>
+   <article class="feature"><h3>WAREHOUSE 91</h3><p>Bright, punchy house and rave attack.</p></article>
+   <article class="feature"><h3>DIGITAL RUSH</h3><p>Compact workstation-style digital piano.</p></article>
+   <article class="feature"><h3>HARDCORE PRESSURE</h3><p>Harder, compressed stabs with shorter decay.</p></article>
+   <article class="feature"><h3>JAZZ CELLAR</h3><p>Warmer colour for extended chord voicings.</p></article>
+   <article class="feature"><h3>JUNGLE SAMPLER</h3><p>Vintage sample rate and bit-depth character.</p></article>
+  </div>
+  <div class="block audition">
+   <h3>Hear all six pianos</h3>
+   <audio controls preload="metadata" src="rave93-piano-syndicate-demo.mp3" aria-label="54 second Piano Syndicate sound audition"></audio>
+   <p class="small">Engine-rendered diagnostic notes and chords (9 seconds per preset). 0:00 Real Grand · 0:09 Warehouse 91 · 0:18 Digital Rush · 0:27 Hardcore Pressure · 0:36 Jazz Cellar · 0:45 Jungle Sampler.</p>
+   <p class="small">The demo uses the v0.5.0 PCM engine; v0.5.1 changes preset selection, not sound generation. Sample source: Salamander Grand Piano V3, Alexander Holm (CC BY 3.0).</p>
+  </div>
+ </section>
+  <section aria-labelledby="editor-title">
   <h2 id="editor-title">Inside RAVE 93 Native</h2>
   <div class="showcase">
    <figure class="preview">
@@ -132,24 +150,24 @@ footer a{margin:0 4px}
     <figcaption><strong>MUTATOR // Hoovers and Mentasm</strong>MENTASM 91, DARK MENTASM, MUTATED MENTASM and MENTASM CHOP, plus eight earlier starting patches.</figcaption>
    </figure>
    <figure class="preview">
-    <a href="rave93-native-v041-mixer.png"><img src="rave93-native-v041-mixer.png" alt="RAVE 93 Native four-layer mixer with independent on-off, level, pan, low and high keys, and chop controls" width="1024" height="760" loading="lazy"></a>
-    <figcaption><strong>MIXER // Independent sound layers</strong>Choose any combination of Layer A, B, C and MUTATOR. Balance and key-split each sound.</figcaption>
+    <a href="rave93-native-v051-mixer.webp"><img src="rave93-native-v051-mixer.webp" alt="RAVE 93 Native five-layer mixer inside Cubase, showing PIANO enabled" width="1016" height="778" loading="lazy"></a>
+    <figcaption><strong>MIXER // Five independent sound layers</strong>Combine A, B, C, MUTATOR and PIANO. Set levels, split keys and chop independently.</figcaption>
    </figure>
   </div>
-  <p class="small">Images are development editor renders, not captures of Cubase. Select an image to view it at full size.</p>
+  <p class="small">The MUTATOR image is a historical v0.4.1 editor render; the mixer image is a genuine v0.5.1 Cubase capture. Select an image to view full size.</p>
  </section>
  <div class="details">
   <section class="block" id="installation" aria-labelledby="installation-title">
    <h2 id="installation-title">Install in your DAW</h2>
    <ol>
-    <li>Download and extract the v0.4.1 Windows ZIP.</li>
+    <li>Download and extract the v0.5.1 Windows ZIP.</li>
     <li>Close your DAW. Back up any older RAVE 93 VST3 bundle outside the plugin scan path, and back up your projects.</li>
-    <li>Copy the entire <code>RAVE93Native.vst3</code> folder into <code>C:\Program Files\Common Files\VST3</code>. Do not copy just the inner binary.</li>
+    <li>Copy the entire <code>RAVE93Native.vst3</code> folder into <code>C:\Program Files\Common Files\VST3</code>. Do not copy just the inner binary: the piano sample banks and licences must remain in <code>Contents/Resources</code>.</li>
     <li>Reopen your DAW, rescan plugins if needed and add RAVE 93 as an instrument track. When upgrading, test a copy of an older project before saving over it.</li>
    </ol>
-   <p class="small">Windows 64-bit VST3 public beta, unsigned. The macOS build is not available yet; other operating systems and DAWs remain unvalidated. Older Cubase project compatibility passed the owner test.</p>
-   <p><a href="RAVE93_Native_v0.4.1_User_Manual.pdf" download>Download the 14-page user manual (PDF)</a> — installation, sound design, MUTATOR, chopper and the full preset index.</p>
-   <a href="https://github.com/RossFader93/rave93-vst3/releases/tag/v0.4.1">Full release and installation information</a>
+   <p class="small">Windows 64-bit VST3 public beta, unsigned. The Mac workflow is experimental; no Mac download is available yet. The project owner confirmed piano playback, factory reset and saved-project recall in Cubase. Other hosts remain unvalidated.</p>
+   <p><a href="RAVE93_Native_v0.5.1_User_Manual.pdf" download>Download the 14-page user manual (PDF)</a> — installation, the five-layer mixer, PCM piano sound design, MUTATOR, chord modes, chopper and the full native preset index.</p>
+   <a href="https://github.com/RossFader93/rave93-vst3/releases/tag/v0.5.1">Full release and installation information</a>
   </section>
   <section class="block" aria-labelledby="explorer-title">
    <h2 id="explorer-title">Explore a factory voicing</h2>
@@ -183,16 +201,16 @@ footer a{margin:0 4px}
  </section>
  <section class="source" aria-labelledby="source-title">
   <h2 id="source-title">Source and verification</h2>
-  <p>Release source includes the pinned DPF and Pugl dependencies. The SHA-256 file verifies both release ZIPs. Native is separate from the FM-1 firmware and does not flash your hardware.</p>
+  <p>Release source includes the exact tested source commit, PCM bank and pinned DPF and Pugl dependencies. The SHA-256 file verifies both release ZIPs. Native is separate from the FM-1 firmware and does not flash your hardware.</p>
   <div class="source-links">
-   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.4.1/RAVE93Native-v0.4.1-complete-source.zip">Complete source ZIP</a>
-   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.4.1/SHA256SUMS.txt">SHA-256 checksums</a>
+   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.5.1/RAVE93Native-v0.5.1-complete-source.zip">Complete source ZIP</a>
+   <a href="https://github.com/RossFader93/rave93-vst3/releases/download/v0.5.1/SHA256SUMS.txt">SHA-256 checksums</a>
    <a href="https://github.com/RossFader93/rave93-vst3">GitHub source</a>
    <a href="./">FM-1 emulator and installer</a>
   </div>
  </section>
 </main>
-<footer>RAVE 93 by Ross Fader. GPL-3.0-only, no warranty. Independent project.
+<footer>RAVE 93 by Ross Fader. GPL-3.0-only code; piano samples CC BY 3.0. No warranty. Independent project.
  <br><a href="https://www.youtube.com/@RossFaderMusic" target="_blank" rel="noopener">Ross Fader Music / YouTube</a> · <a href="https://kniteforcerevolution.com/store" target="_blank" rel="noopener">Buy music / Kniteforce Revolution</a>
 </footer>
 <script>
